@@ -19,7 +19,7 @@ function ifo_book_fields() {
 	return array(
 		'ifo_chapter_label'  => array( 'label' => __( 'Chapter label', 'ifo' ), 'help' => __( 'For chapters, e.g. “Chapter VII” or “Appendix”.', 'ifo' ), 'scope' => 'chapter' ),
 		'ifo_book_subtitle'  => array( 'label' => __( 'Subtitle', 'ifo' ), 'help' => '', 'scope' => 'book' ),
-		'ifo_book_authors'   => array( 'label' => __( 'Author(s)', 'ifo' ), 'help' => __( 'Leave empty for Isma’il Raji Al Faruqi.', 'ifo' ), 'scope' => 'book' ),
+		'ifo_book_authors'   => array( 'label' => __( 'Author(s)', 'ifo' ), 'help' => __( 'Leave empty for Isma’il Raji al Faruqi.', 'ifo' ), 'scope' => 'book' ),
 		'ifo_book_kind'      => array( 'label' => __( 'Type', 'ifo' ), 'help' => __( 'Say “Thesis” for a thesis or dissertation; it is marked on the book’s card and page. Leave empty for an ordinary book.', 'ifo' ), 'scope' => 'book' ),
 		'ifo_book_year'      => array( 'label' => __( 'Year first published', 'ifo' ), 'help' => '', 'scope' => 'book' ),
 		'ifo_book_publisher' => array( 'label' => __( 'Publisher', 'ifo' ), 'help' => __( 'With place, e.g. “Islamic Council of Europe, London”.', 'ifo' ), 'scope' => 'book' ),
@@ -48,7 +48,7 @@ add_action(
 					'not_found'          => __( 'No books found.', 'ifo' ),
 					'menu_name'          => __( 'Books', 'ifo' ),
 				),
-				'description'     => __( 'Books by Isma’il Raji Al Faruqi. A top-level item is a book; set a book as Parent to make an item one of its chapters.', 'ifo' ),
+				'description'     => __( 'Books by Isma’il Raji al Faruqi. A top-level item is a book; set a book as Parent to make an item one of its chapters.', 'ifo' ),
 				'public'          => true,
 				'hierarchical'    => true,
 				'show_in_rest'    => true,
@@ -220,7 +220,7 @@ function ifo_book_chapters( $book_id ) {
  */
 function ifo_book_authors( $book_id ) {
 	$a = trim( (string) get_post_meta( $book_id, 'ifo_book_authors', true ) );
-	return '' !== $a ? $a : __( 'Isma’il Raji Al Faruqi', 'ifo' );
+	return '' !== $a ? $a : __( 'Isma’il Raji al Faruqi', 'ifo' );
 }
 
 /**

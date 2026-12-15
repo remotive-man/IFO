@@ -34,4 +34,4 @@ Publishing in full means publishing the authors' **actual words**, taken from a 
 
 ## Spelling of the name
 
-Write the name as **Al Faruqi** (no hyphen) in everything the site and repository say in their own voice: headings, labels, descriptions, documentation. Printed texts by or about him keep the spelling of the source. Machine identifiers such as slugs are left as they are.
+Write the name as **al Faruqi** (no hyphen) in everything the site and repository say in their own voice: headings, labels, descriptions, documentation. Printed texts by or about him keep the spelling of the source. Machine identifiers such as slugs are left as they are.

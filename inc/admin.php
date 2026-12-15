@@ -227,6 +227,7 @@ function ifo_render_options_page() {
 		'authors'  => __( 'Authors & Posts', 'ifo' ),
 		'typography' => __( 'Typography', 'ifo' ),
 		'reading'  => __( 'Reading Tools', 'ifo' ),
+		'performance' => __( 'Performance', 'ifo' ),
 		'security' => __( 'Security', 'ifo' ),
 		'schema'   => __( 'Structured Data', 'ifo' ),
 		'legacy'   => __( 'Legacy Content', 'ifo' ),
@@ -383,6 +384,16 @@ function ifo_render_options_page() {
 			</section>
 
 			<?php /* ---------------- Security ---------------- */ ?>
+			<section class="ifo-panel" role="tabpanel" id="ifo-panel-performance" aria-labelledby="ifo-tab-performance" hidden>
+				<h2 class="ifo-panel__title"><?php esc_html_e( 'Asset delivery', 'ifo' ); ?></h2>
+				<?php
+				ifo_toggle( 'perf_responsive', __( 'Responsive images', 'ifo' ), __( 'Use smaller portraits, logos and book covers where available. Original files remain untouched.', 'ifo' ) );
+				ifo_toggle( 'perf_min_css', __( 'Minified stylesheet', 'ifo' ), __( 'Serve the production stylesheet to visitors; the editor keeps the original stylesheet.', 'ifo' ) );
+				ifo_toggle( 'perf_preload_font', __( 'Preload primary font', 'ifo' ), __( 'Discover the homepage body font earlier. Disable if network testing shows a regression.', 'ifo' ) );
+				?>
+				<p><?php esc_html_e( 'See docs/performance.md in the theme for image regeneration, server caching and verification instructions.', 'ifo' ); ?></p>
+			</section>
+
 			<section class="ifo-panel" role="tabpanel" id="ifo-panel-security" aria-labelledby="ifo-tab-security" hidden>
 				<h2 class="ifo-panel__title"><?php esc_html_e( 'Hardening', 'ifo' ); ?></h2>
 				<?php

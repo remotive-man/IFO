@@ -7,13 +7,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IFO_VERSION', '1.15.1' );
+define( 'IFO_VERSION', '1.16.0' );
 define( 'IFO_DIR', get_stylesheet_directory() );
 define( 'IFO_URI', get_stylesheet_directory_uri() );
 
 require_once IFO_DIR . '/inc/options.php';
 // Register feature defaults and plugin detection before loading dependent modules.
 require_once IFO_DIR . '/inc/feature-options.php';
+require_once IFO_DIR . '/inc/performance.php';
 require_once IFO_DIR . '/inc/citations.php';
 require_once IFO_DIR . '/inc/colours.php';
 require_once IFO_DIR . '/inc/security.php';
@@ -59,7 +60,8 @@ add_action(
 add_action(
 	'enqueue_block_assets',
 	static function () {
-		wp_enqueue_style( 'ifo', IFO_URI . '/css/ifo.css', array(), IFO_VERSION );
+		$file = ! is_admin() && ifo_opt( 'perf_min_css' ) && is_readable( IFO_DIR . '/css/ifo.min.css' ) ? 'ifo.min.css' : 'ifo.css';
+		wp_enqueue_style( 'ifo', IFO_URI . '/css/' . $file, array(), IFO_VERSION );
 		wp_add_inline_style( 'ifo', ifo_colour_css() . ifo_asset_css() );
 	}
 );

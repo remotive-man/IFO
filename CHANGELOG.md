@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.16.0 — 2026-12-15
+
+### Changed
+- Serve responsive theme portraits, logos and book covers with explicit slot sizes; keep the original images and custom attachment support.
+- Add a Performance tab, a minified production stylesheet and a selective homepage font preload.
+- Use lowercase `al Faruqi` in site-generated labels and default copy; replace the legacy generic biography link when it retains the default destination.
+- Document Apache/cPanel caching, compression, HTTP/2, tag checks and safe deployment verification.
+
+### Tests
+- Add regression checks for default options, responsive markup and legacy button migration.
+
 ## 1.15.1 — 2026-12-09
 
 ### Fixed

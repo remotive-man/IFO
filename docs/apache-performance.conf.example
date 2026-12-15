@@ -1,0 +1,14 @@
+# Optional Apache 2.4/cPanel configuration. Review existing vhost/cache rules first.
+# Do not apply to dynamic responses. HTTP/2 must be enabled by the server administrator.
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml text/xml image/svg+xml
+</IfModule>
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|mjs|woff2?|ttf|otf|avif|webp|png|jpe?g|gif|svg|ico)$">
+        # Most media filenames are not content-hashed; avoid immutable year-long caching.
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+    <FilesMatch "^(403|404|500|502|503|504|maintenance)\.html$">
+        Header always set Cache-Control "no-store"
+    </FilesMatch>
+</IfModule>

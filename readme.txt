@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.15.1
+Stable tag: 1.16.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,10 @@ Child theme of Twenty Twenty-Five for ismailfaruqi.com, built from the 2024 desi
 2. Upload ifo-1.5.1.zip under Appearance → Themes → Add New → Upload Theme, then activate it.
 3. Activation imports the site content from content/seed.json (see below) and, if permalinks are plain, sets the 2024 structure /%category%/%postname%/.
 4. Go to Appearance → IFO Options to set the front-page text, images and colours, and add the YouTube link for the video section.
+
+== Performance ==
+
+Appearance → IFO Options → Performance controls responsive images, production CSS and the homepage font preload. Bundled image variants are generated in uploads after an administrator visits the dashboard; existing book covers can be regenerated with WP-CLI. See docs/performance.md for deployment, cache, compression and verification instructions.
 
 == Addresses ==
 

@@ -187,11 +187,10 @@ function ifo_wrap( $class ) {
 function ifo_render_brand() {
 	$pennant = ifo_opt( 'show_pennant' ) ? ' has-pennant' : '';
 	return sprintf(
-		'<div %1$s><a class="ifo-brand__link" href="%2$s" rel="home"><img class="ifo-brand__logo" src="%3$s" width="240" height="240" alt="%4$s" /></a></div>',
+		'<div %1$s><a class="ifo-brand__link" href="%2$s" rel="home">%3$s</a></div>',
 		ifo_wrap( 'ifo-brand' . $pennant ),
 		esc_url( home_url( '/' ) ),
-		esc_url( ifo_logo_url() ),
-		esc_attr( get_bloginfo( 'name' ) )
+		ifo_responsive_logo( false )
 	);
 }
 
@@ -217,30 +216,15 @@ function ifo_render_header_quote() {
 /** Hero: Arabic and Latin name, introduction, button and portrait. */
 function ifo_render_hero() {
 	$o        = ifo_options();
-	$portrait = IFO_URI . '/assets/img/portrait.webp';
-	$w        = 1600;
-	$h        = 1098;
-	$cutout   = false;
-	if ( 'cutout' === $o['hero_portrait'] ) {
-		$portrait = IFO_URI . '/assets/img/portrait-cutout.webp';
-		$w        = 443;
-		$h        = 538;
-		$cutout   = true;
-	}
-	if ( ! empty( $o['portrait_id'] ) ) {
-		$cutout = false;
-		$src = wp_get_attachment_image_src( (int) $o['portrait_id'], 'full' );
-		if ( $src ) {
-			list( $portrait, $w, $h ) = $src;
-		}
-	}
+	$cutout   = 'cutout' === $o['hero_portrait'] && empty( $o['portrait_id'] );
+	$portrait = ifo_responsive_portrait( $o, $cutout );
 	$heading = is_front_page() ? 'h1' : 'h2';
 
 	ob_start();
 	?>
 	<section <?php echo ifo_wrap( 'ifo-hero' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 		<div class="ifo-hero__portrait<?php echo $cutout ? ' ifo-hero__portrait--cutout' : ''; ?>" aria-hidden="true">
-			<img src="<?php echo esc_url( $portrait ); ?>" width="<?php echo (int) $w; ?>" height="<?php echo (int) $h; ?>" alt="" fetchpriority="high" decoding="async" />
+			<?php echo $portrait; // phpcs:ignore WordPress.Security.EscapeOutput -- Image attributes escaped by the renderer. ?>
 		</div>
 		<div class="ifo-hero__inner">
 			<div class="ifo-hero__text">
@@ -402,10 +386,10 @@ function ifo_render_works_auto( $o ) {
 	);
 
 	$sections = array(
-		'articles'     => __( 'By and about Al Faruqi', 'ifo' ),
+		'articles'     => __( 'By and about al Faruqi', 'ifo' ),
 		'reviews'      => __( 'Reviews of books', 'ifo' ),
 		'in-the-press' => __( 'Press coverage, events and honours', 'ifo' ),
-		'obituary'     => __( 'Tributes to Isma’il and Lois Lamya’ Al Faruqi', 'ifo' ),
+		'obituary'     => __( 'Tributes to Isma’il and Lois Lamya’ al Faruqi', 'ifo' ),
 	);
 
 	ob_start();
@@ -420,7 +404,7 @@ function ifo_render_works_auto( $o ) {
 				<?php
 				foreach ( $books as $b ) :
 					$count = count( ifo_book_chapters( $b->ID ) );
-					$cover = get_the_post_thumbnail( $b, 'medium', array( 'loading' => 'lazy', 'alt' => '' ) );
+					$cover = ifo_cover_thumbnail( $b );
 					$year  = (int) get_post_meta( $b->ID, 'ifo_book_year', true );
 					$kind  = ifo_book_kind( $b->ID );
 					?>
@@ -570,11 +554,10 @@ function ifo_render_contact() {
 /** Round emblem for the footer. */
 function ifo_render_logo() {
 	return sprintf(
-		'<div %1$s><a href="%2$s"><img src="%3$s" width="200" height="200" alt="%4$s" loading="lazy" /></a></div>',
+		'<div %1$s><a href="%2$s">%3$s</a></div>',
 		ifo_wrap( 'ifo-logo' ),
 		esc_url( home_url( '/' ) ),
-		esc_url( ifo_logo_url() ),
-		esc_attr( get_bloginfo( 'name' ) )
+		ifo_responsive_logo( true )
 	);
 }
 
@@ -700,7 +683,7 @@ function ifo_render_post_author( $attributes, $content, $block ) {
 }
 
 /*
- * Articles are listed in two groups: by Al Faruqi, and about him. The two query
+ * Articles are listed in two groups: by al Faruqi, and about him. The two query
  * blocks of the Articles list carry a class that says which; the field is
  * "Article is" in Page options (`_ifo_article_kind`, "about"; empty means by).
  */
